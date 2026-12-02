@@ -8,7 +8,7 @@ pipeline {
         }
         stage('SonarQube Scan') {
             steps {
-                withSonarQubeEnv('SonarQube') {
+                withSonarQubeEnv('sonarqube-lab-demo') {
                     sh '''
                         pysonar --sonar-project-key=sonarqube-lab-demo || \
                         (python3 -m venv .venv && . .venv/bin/activate && pip install pysonar && pysonar --sonar-project-key=sonarqube-lab-demo)
