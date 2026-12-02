@@ -8,23 +8,22 @@ pipeline {
             }
         }
 
-        stage('SonarQube Scan') {
-    steps {
-        withSonarQubeEnv('sonarqube-lab-demo') {
-            sh '''
-                /var/lib/jenkins/tools/hudson.plugins.sonar.SonarRunnerInstallation/sonar-scanner/bin/sonar-scanner \
-                  -Dsonar.projectKey=sonarqube-lab-demo \
-                  -Dsonar.projectName=sonarqube-lab-demo \
-                  -Dsonar.sources=. \
-                  -Dsonar.exclusions=.venv/**
-            '''
+  stage('SonarQube Scan') {
+            steps {
+                withSonarQubeEnv('sonarqube-lab-demo') {
+                    script {
+                        def scannerHome = tool 'sonar-scanner'
+                        sh """
+                            "${scannerHome}/bin/sonar-scanner" \
+                              -Dsonar.projectKey=sonarqube-lab-demo \
+                              -Dsonar.projectName=sonarqube-lab-demo \
+                              -Dsonar.sources=. \
+                              -Dsonar.exclusions=.venv/**
+                        """
+                    }
+                }
+            }
         }
     }
-        }
-        
-    }
-}
-
-
-
+}    
   
