@@ -9,18 +9,15 @@ pipeline {
         }
 
         stage('SonarQube Scan') {
-            steps {
-                withSonarQubeEnv('sonarqube-lab-demo') {
-                    sh '''
-                        python3 -m venv .venv
-                        .venv/bin/pip install --upgrade pip pysonar
-                        .venv/bin/pysonar \
-                          -Dsonar.host.url="$SONAR_HOST_URL" \
-                          -Dsonar.token="$SONAR_AUTH_TOKEN" \
-                          -Dsonar.projectKey=sonarqube-lab-demo
-                    '''
-                }
-            }
+    steps {
+        withSonarQubeEnv('sonarqube-lab-demo') {
+            sh '''
+                /var/lib/jenkins/tools/hudson.plugins.sonar.SonarRunnerInstallation/sonar-scanner/bin/sonar-scanner \
+                  -Dsonar.projectKey=sonarqube-lab-demo \
+                  -Dsonar.projectName=sonarqube-lab-demo \
+                  -Dsonar.sources=. \
+                  -Dsonar.exclusions=.venv/**
+            '''
         }
     }
 }
